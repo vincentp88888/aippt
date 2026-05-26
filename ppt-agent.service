@@ -1,0 +1,18 @@
+[Unit]
+Description=AI PPTX Agent Service
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/ai-ppt-agent
+Environment="PATH=/home/ubuntu/ai-ppt-agent/venv/bin"
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/home/ubuntu/ai-ppt-agent/venv/bin/python app.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
